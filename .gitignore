@@ -1,0 +1,15 @@
+# SO
+Thumbs.db
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Node (por si se agrega tooling)
+node_modules/
+npm-debug.log*
+
+# Artefactos de prueba locales
+ao_*.js
