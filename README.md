@@ -16,6 +16,8 @@ Abrí `index.html` en cualquier navegador moderno (doble clic, sin servidor ni b
 | `P` / `ESC` | pausa (incluye sonido ON/OFF) |
 | `R` | reiniciar desde Game Over o Victoria |
 
+**En celular** aparecen botones táctiles: `◄ ►` para moverse, `SALTO`, `TAMBOR` y `PAUSA`. En Game Over o Victoria, **tocá la pantalla para reiniciar** (no hace falta la tecla R).
+
 ## Personajes
 
 Cada héroe tiene su paleta de colores de escola:

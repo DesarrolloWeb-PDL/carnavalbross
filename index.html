@@ -47,6 +47,10 @@
             border-radius: 12px;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
+            /* Se escala manteniendo 16:9 sin deformar, en cualquier orientación */
+            aspect-ratio: 960 / 540;
+            width: auto;
+            height: auto;
             max-width: 100%;
             max-height: 100%;
         }
@@ -84,8 +88,9 @@
                     <button id="btn-left" class="touch-btn w-16 h-16 flex items-center justify-center text-2xl font-bold text-white">◄</button>
                     <button id="btn-right" class="touch-btn w-16 h-16 flex items-center justify-center text-2xl font-bold text-white">►</button>
                 </div>
-                <!-- Action Button Jump -->
-                <div class="pointer-events-auto">
+                <!-- Action Buttons: Tambor + Salto -->
+                <div class="pointer-events-auto flex gap-3 items-end">
+                    <button id="btn-shoot" class="touch-btn w-16 h-16 flex items-center justify-center text-xs font-bold text-amber-300">TAMBOR</button>
                     <button id="btn-jump" class="touch-btn w-20 h-20 flex items-center justify-center text-xl font-bold text-cyan-300">SALTO</button>
                 </div>
             </div>
@@ -530,6 +535,7 @@
                 const btnLeft = document.getElementById('btn-left');
                 const btnRight = document.getElementById('btn-right');
                 const btnJump = document.getElementById('btn-jump');
+                const btnShoot = document.getElementById('btn-shoot');
                 const btnPause = document.getElementById('btn-pause-touch');
                 const touchOverlay = document.getElementById('touch-controls');
 
@@ -539,22 +545,28 @@
                 }
 
                 const bindTouch = (elem, keyName) => {
+                    if (!elem) return;
                     elem.addEventListener('touchstart', (e) => {
                         e.preventDefault();
                         audio.init();
-                        if (keyName === 'jump' && !this.keys.jump) this.keys.jumpPressed = true;
+                        if ((keyName === 'jump' || keyName === 'shoot') && !this.keys[keyName]) {
+                            this.keys[keyName + 'Pressed'] = true;
+                        }
                         this.keys[keyName] = true;
                     });
                     elem.addEventListener('touchend', (e) => {
                         e.preventDefault();
                         this.keys[keyName] = false;
-                        if (keyName === 'jump') this.keys.jumpPressed = false;
+                        if (keyName === 'jump' || keyName === 'shoot') {
+                            this.keys[keyName + 'Pressed'] = false;
+                        }
                     });
                 };
 
                 bindTouch(btnLeft, 'left');
                 bindTouch(btnRight, 'right');
                 bindTouch(btnJump, 'jump');
+                bindTouch(btnShoot, 'shoot');
 
                 if (btnPause) {
                     btnPause.addEventListener('click', (e) => {
@@ -1522,6 +1534,9 @@
                                 this.executePauseOption(i);
                             }
                         }
+                    } else if (this.state === STATE.WIN || this.state === STATE.GAMEOVER) {
+                        // En celular no hay tecla R: tocar la pantalla reinicia
+                        this.showCharSelect();
                     }
                 });
             }
@@ -2756,7 +2771,7 @@
                 if (this.state === STATE.LEVEL_CLEAR) {
                     this.drawOverlay(`¡TRAMO ${this.currentLevel} COMPLETADO!`, `Siguiente: ${BIOMES[this.currentLevel].name}\nPULSA ESPACIO / TOUCH para seguir`, '#10b981');
                 } else if (this.state === STATE.GAMEOVER) {
-                    this.drawOverlay('SE ACABÓ EL DESFILE', 'PULSA R para elegir otro héroe', '#ff0055');
+                    this.drawOverlay('SE ACABÓ EL DESFILE', 'PULSA R O TOCA LA PANTALLA', '#ff0055');
                 } else if (this.state === STATE.WIN) {
                     this.drawChampionship();
                 }
@@ -2805,7 +2820,7 @@
                 this.ctx.fillStyle = '#94a3b8';
                 this.ctx.fillText('TRAMOS 10/10 · SAMBÓDROMO COMPLETO', CANVAS_WIDTH / 2, 396);
                 this.ctx.fillStyle = '#10b981';
-                this.ctx.fillText('PULSA R PARA REVIVIR EL DESFILE', CANVAS_WIDTH / 2, 440);
+                this.ctx.fillText('PULSA R O TOCA LA PANTALLA PARA REVIVIR', CANVAS_WIDTH / 2, 440);
                 this.ctx.fillText('CON OTRO HÉROE: OTROS VILLANOS, OTRA HISTORIA', CANVAS_WIDTH / 2, 470);
 
                 this.ctx.textAlign = 'left';
