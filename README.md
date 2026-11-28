@@ -1,10 +1,10 @@
-# 🎭 Animal Odyssey — Carnával del Sambódromo
+# 🎭 Carnaval Bross — Carnával del Sambódromo
 
 Platformer arcade 2D estilo Mario Bros ambientado en el **Sambódromo de Río de Janeiro**. Un robo rompe el carnaval: elegí un héroe, enfrentá a sus 3 rivales y a la Alegoría Mayor, y conquistá el **Campeonato del Carnaval** en el nivel 10.
 
 ## Cómo jugar
 
-Abrí `animal_odyssey.html` en cualquier navegador moderno (doble clic, sin servidor ni build). En dispositivos táctiles aparecen los botones solos.
+Abrí `index.html` en cualquier navegador moderno (doble clic, sin servidor ni build). En dispositivos táctiles aparecen los botones solos. En Vercel, el juego se sirve directo en la raíz del dominio.
 
 ## Controles
 
@@ -41,7 +41,7 @@ Al elegir héroe, **los otros 3 se convierten en sus villanos** (jefes de los ni
 
 | Archivo | Qué contiene |
 |---|---|
-| `animal_odyssey.html` | el juego completo (HTML + CSS + JS en un solo archivo) |
+| `index.html` | el juego completo (HTML + CSS + JS en un solo archivo) |
 | `GUION_DEL_JUEGO.md` | guion y diseño: specs, elenco, niveles, tareas y log de cambios |
 
 ## Stack
