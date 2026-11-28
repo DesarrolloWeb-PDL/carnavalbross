@@ -1,4 +1,4 @@
-# 🎭 Carnaval Bross — Carnával del Sambódromo
+# 🎭 Carnaval Bros — Carnával del Sambódromo
 
 Platformer arcade 2D estilo Mario Bros ambientado en el **Sambódromo de Río de Janeiro**. Un robo rompe el carnaval: elegí un héroe, enfrentá a sus 3 rivales y a la Alegoría Mayor, y conquistá el **Campeonato del Carnaval** en el nivel 10.
 
