@@ -206,7 +206,9 @@ img {
     max-width: 1120px;
     aspect-ratio: auto;
     height: auto;
-    min-height: 56vh;
+    /* Piso fijo: por debajo de580px los sprites (tamaño en px) se pisan
+       entre sí porque las posiciones son porcentajes de la altura */
+    min-height: max(56vh, 580px);
     margin: 6px auto 8px;
     padding: 8px;
 }
@@ -821,6 +823,40 @@ footer {
     font-size: 13px;
     text-transform: uppercase;
     line-height: 2;
+}
+
+/* Footer estándar de DesarrolloWeb PDL (el mismo de todos los proyectos) */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.footer-links a {
+    background: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0 #000000;
+    padding: 6px 11px;
+    font-size: 11px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000000;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 #000000;
+    text-decoration: none;
+}
+
+.footer-copy {
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 900;
 }
 
 /* ---------- Responsive ---------- */
