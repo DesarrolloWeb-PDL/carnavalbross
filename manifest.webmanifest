@@ -1,0 +1,16 @@
+{
+  "name": "Carna-Bros — Carnával del Sambódromo",
+  "short_name": "Carna-Bros",
+  "description": "Platformer arcade 2D ambientado en el Sambódromo de Río de Janeiro.",
+  "lang": "es",
+  "start_url": "./juego.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d0f1d",
+  "theme_color": "#0d0f1d",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,860 @@
+/* ============================================================
+   Carna-Bros — páginas (landing + descripción)
+   Estilo neo-brutalista tomado de plataforma-ensenanza:
+   Arial Black, bordes negros 3px, sombras duras, fondo crema.
+   ============================================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --brutal-bg: #0d0f1d;
+    --brutal-ink: #000000;
+    --brutal-yellow: #facc15;
+    --brutal-pink: #f472b6;
+    --brutal-cyan: #22d3ee;
+    --brutal-green: #4ade80;
+    --brutal-orange: #fb923c;
+    --brutal-purple: #a78bfa;
+    --brutal-border: 3px solid #000000;
+    --brutal-shadow: 6px 6px 0 #00f0ff;
+    --brutal-shadow-sm: 4px 4px 0 #00f0ff;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #0d0f1d;
+    background-image: radial-gradient(circle at top, #1a1c3b 0%, #080914 70%);
+    color: #ffffff;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0 0 1rem;
+    font-weight: 600;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 900;
+}
+
+img {
+    border: var(--brutal-border);
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+::selection {
+    background: var(--brutal-pink);
+    color: #000;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+/* ---------- Landing de una sola pantalla ---------- */
+.landing-one {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+}
+
+/* ---------- Portada tipo cartel ---------- */
+.cover {
+    position: relative;
+    display: flex;
+    width: min(420px, 86vw);
+    aspect-ratio: 5 / 7;
+    margin: 10px auto 26px;
+    background: #ffffff;
+    border: var(--brutal-border);
+    padding: 8px;
+    box-shadow: var(--brutal-shadow);
+}
+
+/* Doble marco tipo impresión */
+.cover::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 2px solid #000000;
+    pointer-events: none;
+    z-index: 7;
+}
+
+.cover::after {
+    content: none;
+}
+
+.cover-inner {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    /* Fondo: escenario de carnaval (SVG con colores del juego) + respaldo con degradado multicolor.
+       Posición baja para que se vean las tribunas y la pista, no solo el cielo. */
+    background:
+        url('escenario.svg') center 68% / cover no-repeat,
+        linear-gradient(165deg, #f59e0b 0%, #fb7185 48%, #5b0a1e 100%);
+}
+
+/* Confeti de fondo (se balancea suavemente) */
+.cover-inner::before {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    background-image:
+        radial-gradient(circle at 12% 30%, #fde68a 0 4px, transparent 5px),
+        radial-gradient(circle at 85% 20%, #22d3ee 0 5px, transparent 6px),
+        radial-gradient(circle at 70% 64%, #ffffff 0 3px, transparent 4px),
+        radial-gradient(circle at 24% 74%, #f472b6 0 4px, transparent 5px),
+        radial-gradient(circle at 56% 38%, #a3e635 0 3px, transparent 4px),
+        radial-gradient(circle at 42% 90%, #fde68a 0 4px, transparent 5px),
+        radial-gradient(circle at 90% 78%, #ffffff 0 4px, transparent 5px);
+    z-index: 1;
+    animation: confetti-sway 7s ease-in-out infinite alternate;
+}
+
+/* La tribuna queda MUY al fondo: oscurecimiento sutil detrás del elenco */
+.cover-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 15, 29, 0.18);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.cover-title {
+    position: absolute;
+    top: auto;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 5;
+}
+
+/* Nombre multicolor carnaval: un color por letra (paletas del juego) */
+.cover-logo span:nth-child(1) { color: #dc2626; } /* C rojo tortuga */
+.cover-logo span:nth-child(2) { color: #16a34a; } /* A verde águila */
+.cover-logo span:nth-child(3) { color: #3b82f6; } /* R azul león */
+.cover-logo span:nth-child(4) { color: #2dd4bf; } /* N turquesa colibrí */
+.cover-logo span:nth-child(5) { color: #f472b6; } /* A rosa */
+.cover-logo span:nth-child(6) { color: #facc15; } /* - amarillo */
+.cover-logo span:nth-child(7) { color: #fb923c; } /* B naranja */
+.cover-logo span:nth-child(8) { color: #a78bfa; } /* R violeta */
+.cover-logo span:nth-child(9) { color: #22d3ee; } /* O cyan */
+.cover-logo span:nth-child(10) { color: #f59e0b; } /* S ámbar */
+
+.hero h1.cover-logo,
+.cover-logo {
+    margin: 0;
+    font-size: clamp(34px, 7vw, 84px);
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    /* Contorno negro en8 direcciones + sombra dura amarilla:
+       el nombre salta sobre cualquier fondo */
+    text-shadow:
+        -3px -3px 0 #000000, 3px -3px 0 #000000,
+        -3px 3px 0 #000000, 3px 3px 0 #000000,
+        0 -3px 0 #000000, 0 3px 0 #000000,
+        -3px 0 0 #000000, 3px 0 0 #000000,
+        8px 8px 0 var(--brutal-yellow);
+}
+
+.cover-sub {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: clamp(8px, 1.6vw, 12px);
+    color: #000000;
+    background: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0 #000000;
+    padding: 7px 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cover-hero {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 1120px;
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 56vh;
+    margin: 6px auto 8px;
+    padding: 8px;
+}
+
+.cover-hero .cover-logo {
+    font-size: clamp(34px, 7vw, 84px);
+}
+
+/* Subtítulo directo sobre la escena: SIN caja blanca, con contorno */
+.cover-sub {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: clamp(9px, 1.8vw, 14px);
+    color: var(--brutal-yellow);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow:
+        2px 2px 0 #000000, -2px -2px 0 #000000,
+        2px -2px 0 #000000, -2px 2px 0 #000000;
+}
+
+/* Sprites de la portada */
+.c {
+    --pd: 10px;
+    position: absolute;
+    width: auto;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    z-index: 3;
+    filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.9));
+    /* Parallax con el cursor + entrada pop + baile de carnaval */
+    translate: calc(var(--mx, 0) * var(--pd)) calc(var(--my, 0) * var(--pd));
+    animation:
+        sprite-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both,
+        sprite-bob 2.6s ease-in-out infinite alternate;
+}
+
+.c.back { z-index: 2; filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.85)); }
+.c.front { z-index: 4; }
+
+/* Posiciones (porcentaje del estuche) */
+/* (posiciones solo en .cover-hero) */
+
+/* Posiciones por zonas — LA REINA con la antorcha es la protagonista
+   (centro, grande), héroes y villanos de secundarios alrededor,
+   enemigos en las esquinas y objetos en los bordes. Sin transform
+   estático: rotación via `rotate` para que transform quede libre
+   para el baile (bob) y `translate` para el parallax. */
+/* Reina arriba del nombre (su falda no tapa las letras) */
+.cover-hero .c-reina         { left: 37%; bottom: 29%; width: 26%; --pd: 12px; }
+
+/* Carril izquierdo 1 (más afuera) */
+.cover-hero .c-hero-eagle    { left: 1%; top: 3%; width: 11%; rotate: -8deg; --pd: 11px; }
+.cover-hero .c-hero-turtle   { left: 2%; top: 30%; width: 11%; rotate: -4deg; --pd: 11px; }
+.cover-hero .c-pasista       { left: 2%; top: 54%; width: 8%; rotate: -5deg; --pd: 13px; }
+
+/* Carril izquierdo 2 */
+.cover-hero .c-rival-eagle   { left: 15%; top: 3%; width: 9%; rotate: -8deg; --pd: 9px; }
+.cover-hero .c-elder-turtle  { left: 15%; top: 26%; width: 9%; rotate: -4deg; --pd: 9px; }
+.cover-hero .c-vendedor      { left: 16%; top: 49%; width: 6%; rotate: 3deg; --pd: 14px; }
+.cover-hero .c-confeti       { left: 27%; top: 48%; width: 5%; rotate: -14deg; --pd: 15px; }
+
+/* Carril izquierdo 3 (junto a la reina) */
+.cover-hero .c-batero        { left: 26%; top: 3%; width: 7%; rotate: 4deg; --pd: 13px; }
+.cover-hero .c-abalorio      { left: 27%; top: 20%; width: 5%; --pd: 15px; }
+.cover-hero .c-pluma         { left: 27%; top: 34%; width: 5%; rotate: -8deg; --pd: 15px; }
+
+/* Carril derecho 1 (más afuera) */
+.cover-hero .c-hero-lion     { right: 1%; top: 3%; width: 11%; rotate: 5deg; --pd: 11px; }
+.cover-hero .c-rival-lion    { right: 2%; top: 30%; width: 10%; rotate: 5deg; --pd: 9px; }
+.cover-hero .c-ritmo         { right: 3%; top: 55%; width: 5%; --pd: 15px; }
+
+/* Carril derecho 2 */
+.cover-hero .c-hummingbird   { right: 15%; top: 3%; width: 9%; rotate: 8deg; --pd: 11px; }
+.cover-hero .c-elder-hummingbird { right: 15%; top: 26%; width: 9%; rotate: 5deg; --pd: 9px; }
+.cover-hero .c-tambor        { right: 16%; top: 49%; width: 6%; --pd: 15px; }
+
+/* Carril derecho 3 (junto a la reina) */
+.cover-hero .c-dragon        { right: 26%; top: 3%; width: 9%; rotate: -3deg; --pd: -14px; }
+
+/* ===== Animaciones del cartel: entrada, baile y parpadeos ===== */
+@keyframes sprite-pop {
+    from { scale: 0; opacity: 0; }
+    to { scale: 1; opacity: 1; }
+}
+
+@keyframes sprite-bob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-7px); }
+}
+
+@keyframes slam-in {
+    from { transform: scale(1.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes title-wobble {
+    from { rotate: -1.2deg; }
+    to { rotate: 1.2deg; }
+}
+
+@keyframes ring-blink {
+    50% { opacity: 0; }
+}
+
+@keyframes confetti-sway {
+    from { transform: translateY(-6px); }
+    to { transform: translateY(6px); }
+}
+
+/* Entrada escalonada de los personajes (pop) y desfasaje del baile */
+.cover-hero img { animation-delay: 0.06s, -0.5s; }
+.cover-hero img:nth-of-type(3n) { animation-delay: 0.2s, -1.4s; }
+.cover-hero img:nth-of-type(3n + 1) { animation-delay: 0.32s, -2.2s; }
+.cover-hero img:nth-of-type(3n + 2) { animation-delay: 0.12s, -0.9s; }
+.cover-hero img.c-reina { animation-delay: 0s, -0.3s; }
+
+/* Título: entra a los golpes y queda tambaleándose */
+.cover-title {
+    animation:
+        slam-in 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both,
+        title-wobble 3.2s ease-in-out 0.6s infinite alternate;
+}
+
+/* Botones: entrada escalonada */
+.btn {
+    animation: sprite-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.btns .btn:nth-child(2) { animation-delay: 0.1s; }
+.btns .btn:nth-child(3) { animation-delay: 0.2s; }
+
+/* ---------- Tira marquee (brutalismo + ritmo de carnaval) ---------- */
+.marquee {
+    flex: 0 0 auto;
+    overflow: hidden;
+    background: var(--brutal-yellow);
+    border-top: var(--brutal-border);
+    border-bottom: var(--brutal-border);
+    padding: 10px 0;
+    margin: 4px 0 2px;
+}
+
+.marquee-track {
+    display: flex;
+    white-space: nowrap;
+    width: max-content;
+    animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee-track span {
+    color: #000000;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-right: 12px;
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .c,
+    .cover-title,
+    .btn,
+    .btn.primary::after,
+    .cover-inner::before {
+        animation: none;
+    }
+}
+
+/* ---------- Botones brutalistas ---------- */
+.btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 22px;
+    border: var(--brutal-border);
+    background: var(--brutal-yellow);
+    color: #000000;
+    box-shadow: var(--brutal-shadow-sm);
+    cursor: pointer;
+    line-height: 1.4;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn:hover,
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000000;
+    text-decoration: none;
+}
+
+.btn.primary {
+    background: var(--brutal-yellow);
+    font-size: 15px;
+    padding: 18px 36px;
+    position: relative;
+}
+
+/* Anillo que parpadea alrededor de JUGAR: "acá se juega" */
+.btn.primary::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 3px solid #000000;
+    animation: ring-blink 1s steps(2, start) infinite;
+    pointer-events: none;
+}
+
+.btn.amber { background: var(--brutal-orange); }
+.btn.green { background: var(--brutal-green); font-size: 14px; padding: 16px 30px; }
+
+/* Indicadores de foco visibles (teclado/controller) — sin outline:none a ciegas */
+.btn:focus-visible,
+.acc-item summary:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 3px;
+}
+
+/* ---------- Barra inferior: acciones principales ---------- */
+.cta-bar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    padding: 4px 2px 8px;
+}
+
+/* Botón secundario: DATOS DEL JUEGO (los principales son JUGAR y DESCARGAR) */
+.btn.secondary {
+    background: #ffffff;
+    font-size: 11px;
+    padding: 10px 16px;
+    box-shadow: 2px 2px 0 #000000;
+}
+
+/* ---------- Secciones / encabezados ---------- */
+.hero {
+    text-align: center;
+    padding: 30px 0 6px;
+}
+
+.hero h1 {
+    font-size: clamp(22px, 5vw, 40px);
+    color: #ffffff;
+    text-shadow: 4px 4px 0 var(--brutal-cyan);
+    margin: 0 0 14px;
+}
+
+.hero .sub {
+    display: inline-block;
+    color: #000000;
+    background: var(--brutal-yellow);
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
+    padding: 7px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(14px, 3vw, 20px);
+    color: var(--brutal-yellow);
+    margin: 40px 0 8px;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.h2sub {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    line-height: 1.8;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+/* ---------- Tarjetas ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: #ffffff;
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
+    padding: 18px 16px;
+}
+
+.card h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.card p {
+    font-size: 12px;
+    color: #000000;
+    line-height: 1.7;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+.card .species {
+    font-size: 11px;
+    color: #000000;
+    background: var(--brutal-cyan);
+    border: 2px solid #000000;
+    display: inline-block;
+    padding: 2px 8px;
+    margin: 6px 0 4px;
+    text-transform: uppercase;
+}
+
+.swatches {
+    display: flex;
+    gap: 4px;
+    margin: 10px 0 6px;
+}
+
+.swatches span {
+    width: 26px;
+    height: 12px;
+    border: 2px solid #000000;
+}
+
+/* ---------- Escenarios ---------- */
+.tramo {
+    position: relative;
+    overflow: hidden;
+}
+
+.tramo .num {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 30px;
+    color: rgba(0, 0, 0, 0.18);
+    line-height: 1;
+}
+
+.tramo .bar {
+    height: 10px;
+    border: 2px solid #000000;
+    margin-bottom: 14px;
+}
+
+.tramo h3 {
+    font-size: 12px;
+}
+
+.tramo p {
+    font-size: 13px;
+    color: #000000;
+    margin-top: 8px;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.tramo .prog {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--brutal-yellow);
+    background: #000000;
+    padding: 5px 9px;
+    margin-top: 12px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+/* ---------- Acordeón desplegable ---------- */
+.acc {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.acc-item {
+    background: #ffffff;
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.acc-item summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: clamp(13px, 2.6vw, 17px);
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background 0.08s ease;
+}
+
+.acc-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.acc-item summary::after {
+    content: '▶';
+    color: #000000;
+    font-size: 14px;
+}
+
+.acc-item[open] summary {
+    background: var(--brutal-yellow);
+    border-bottom: var(--brutal-border);
+}
+
+.acc-item[open] summary::after {
+    content: '▼';
+}
+
+.acc-item summary:hover,
+.acc-item summary:focus {
+    background: #fef9c3;
+    outline: none;
+}
+
+.acc-body {
+    padding: 16px 18px 24px;
+}
+
+/* ---------- Listas ---------- */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.list li {
+    border: var(--brutal-border);
+    background: #ffffff;
+    padding: 14px 16px;
+    box-shadow: var(--brutal-shadow-sm);
+    font-size: 13px;
+    line-height: 1.7;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    color: #000000;
+}
+
+.list li b {
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    color: #000000;
+}
+
+.list li .hl {
+    background: var(--brutal-yellow);
+    color: #000000;
+    padding: 1px 6px;
+    font-style: normal;
+}
+
+/* ---------- Tablas ---------- */
+.tablewrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow);
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+th, td {
+    border: var(--brutal-border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.6;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+th {
+    background: var(--brutal-yellow);
+    text-transform: uppercase;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+tr:nth-child(even) td {
+    background: #fef9c3;
+}
+
+td:first-child {
+    color: #000000;
+    white-space: nowrap;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* ---------- Sprites ---------- */
+.sprite {
+    display: block;
+    margin: 0 auto 8px;
+    height: 64px;
+    width: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #ffffff;
+    box-shadow: 3px 3px 0 #000000;
+}
+
+.mini-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.mini-row .sprite {
+    height: 46px;
+    margin: 0;
+}
+
+td .sprite {
+    height: 42px;
+    margin: 0 auto 6px;
+}
+
+.obj-icon {
+    display: inline-block;
+    height: 42px;
+    width: auto;
+    margin: 0 12px 0 0;
+    vertical-align: middle;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #ffffff;
+    box-shadow: 3px 3px 0 #000000;
+}
+
+/* ---------- Utilidades ---------- */
+.backbar {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.lead {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 14px;
+    color: #000000;
+    background: #ffffff;
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow);
+    padding: 24px 22px;
+    line-height: 1.8;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+.lead b {
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+}
+
+footer {
+    background: var(--brutal-cyan);
+    border-top: var(--brutal-border);
+    padding: 1.4rem 1.2rem;
+    margin-top: 40px;
+    text-align: center;
+    color: #000000;
+    font-size: 13px;
+    text-transform: uppercase;
+    line-height: 2;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+    html, body {
+        font-size: 16px;
+    }
+
+    .wrap {
+        padding: 14px 10px 30px;
+    }
+
+    .cover-hero {
+        min-height: 50vh;
+    }
+
+    h1, h2, h3, h4 {
+        font-size: clamp(1.2rem, 7vw, 2rem);
+        overflow-wrap: anywhere;
+    }
+
+    .btn {
+        font-size: 11px;
+        padding: 12px 16px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    footer {
+        padding: 1.2rem 1rem;
+        overflow-wrap: anywhere;
+    }
+}
