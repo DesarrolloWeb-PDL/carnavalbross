@@ -64,16 +64,80 @@
             max-height: 100%;
         }
 
+        /* --- Controles táctiles ---
+           Van en las franjas que sobran alrededor del canvas (letterbox) para
+           NO tapar el escenario ni al personaje: en horizontal van apilados a
+           los costados; en vertical (donde sobra abajo) van en la banda inferior. */
+        #touch-controls {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .tc-group {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .tc-left { left: 6px; }
+        .tc-right { right: 6px; }
+
         .touch-btn {
+            width: 54px;
+            height: 54px;
             background: rgba(255, 255, 255, 0.15);
             border: 2px solid rgba(255, 255, 255, 0.4);
             backdrop-filter: blur(4px);
             border-radius: 50%;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
         }
 
         .touch-btn:active {
             background: rgba(0, 240, 255, 0.4);
             border-color: #00f0ff;
+        }
+
+        #btn-shoot { font-size: 9px; color: #fcd34d; }              /* TAMBOR */
+        #btn-jump { width: 64px; height: 64px; font-size: 16px; color: #67e8f9; }
+
+        .tc-pause {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: auto;
+            height: auto;
+            padding: 7px 9px;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #fcd34d;
+        }
+
+        /* Pantalla ≤16:9 (portrait, tablets4:3): no hay franjas laterales →
+           los controles van abajo y el canvas deja una franja para ellos */
+        @media (max-aspect-ratio: 16/9) {
+            #game-container {
+                padding-bottom: 92px;
+            }
+            .tc-group {
+                top: auto;
+                bottom: 12px;
+                transform: none;
+                flex-direction: row;
+            }
+            .tc-left { left: 12px; }
+            .tc-right { right: 12px; }
         }
 
         /* Utilidades (reemplazo local de Tailwind — solo las usadas por el markup) */
@@ -197,23 +261,16 @@
         <!-- Canvas Element -->
         <canvas id="gameCanvas" width="960" height="540"></canvas>
 
-        <!-- Touch Controls Layout (Visible on Mobile/Touch devices) -->
-        <div id="touch-controls" class="absolute inset-0 pointer-events-none hidden flex-col justify-between p-4 z-20">
-            <div class="flex justify-between items-center opacity-70 text-xs">
-                <span>[TOUCH ENABLED]</span>
-                <button id="btn-pause-touch" class="touch-btn pointer-events-auto px-4 py-2 text-xs font-bold text-amber-300 rounded-lg">PAUSA ❚❚</button>
+        <!-- Touch Controls: viven en las franjas del letterbox, no tapan el juego -->
+        <div id="touch-controls" class="hidden">
+            <button id="btn-pause-touch" class="touch-btn tc-pause">❚❚</button>
+            <div class="tc-group tc-left">
+                <button id="btn-left" class="touch-btn">◄</button>
+                <button id="btn-right" class="touch-btn">►</button>
             </div>
-            <div class="flex justify-between items-end mb-4">
-                <!-- D-Pad Left/Right -->
-                <div class="flex gap-3 pointer-events-auto">
-                    <button id="btn-left" class="touch-btn w-16 h-16 flex items-center justify-center text-2xl font-bold text-white">◄</button>
-                    <button id="btn-right" class="touch-btn w-16 h-16 flex items-center justify-center text-2xl font-bold text-white">►</button>
-                </div>
-                <!-- Action Buttons: Tambor + Salto -->
-                <div class="pointer-events-auto flex gap-3 items-end">
-                    <button id="btn-shoot" class="touch-btn w-16 h-16 flex items-center justify-center text-xs font-bold text-amber-300">TAMBOR</button>
-                    <button id="btn-jump" class="touch-btn w-20 h-20 flex items-center justify-center text-xl font-bold text-cyan-300">SALTO</button>
-                </div>
+            <div class="tc-group tc-right">
+                <button id="btn-shoot" class="touch-btn">TAMBOR</button>
+                <button id="btn-jump" class="touch-btn">SALTO</button>
             </div>
         </div>
 
@@ -241,7 +298,7 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.8';
+        const GAME_VERSION = '2026.12.04.9';
 
         // ============================================================
         //  PUBLICIDADES — carteles de la tribuna (SOLO imagen, sin texto)
@@ -254,11 +311,11 @@
         //  tribuna; no hay que tocar ningún otro lugar del código.
         //  Los paneles que no llevan anuncio quedan PUBLICIDAD.
         //
-        //  Cartel:104x76. La imagen sola ocupa el interior (98x70) y se
-        //  centra: un cuadrado de96x96 se dibuja a70x70.
+        //  Cartel:104x104. La imagen sola ocupa TODO el interior (98x98):
+        //  un cuadrado de96x96 se dibuja a98x98, sin franjas.
         // ============================================================
         const AD_W = 104;                 // ancho del cartel
-        const AD_H = 76;                  // alto del cartel
+        const AD_H = 104;                 // alto del cartel (interior cuadrado)
         const AD_SEG_W = 240;             // ancho de un tramo de tribuna
 
         const ADS = [
