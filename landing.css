@@ -767,8 +767,9 @@ td:first-child {
     width: auto;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    background: #ffffff;
-    box-shadow: 3px 3px 0 #000000;
+    background: radial-gradient(circle at top, #1a1c3b, #080914);
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
 }
 
 .mini-row {
@@ -798,8 +799,9 @@ td .sprite {
     vertical-align: middle;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    background: #ffffff;
-    box-shadow: 3px 3px 0 #000000;
+    background: radial-gradient(circle at top, #1a1c3b, #080914);
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
 }
 
 /* ---------- Utilidades ---------- */

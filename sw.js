@@ -2,7 +2,7 @@
 // Cachea todos los archivos del juego en la instalación y los sirve
 // sin conexión. Actualizar CACHE_VERSION fuerza la revalidación.
 
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v10';
 const CACHE_NAME = `carna-bros-${CACHE_VERSION}`;
 const ASSETS = [
   './',
