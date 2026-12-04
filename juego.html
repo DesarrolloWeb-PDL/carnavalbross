@@ -2990,8 +2990,9 @@
                     this.ctx.fillRect(finalX, starY, (i % 3) + 1, (i % 3) + 1);
                 }
 
-                // Una sola tribuna grande con público
-                this.drawGrandstand(0.18, 110, 350, 8);
+                // Una sola tribuna más baja: deja la cima para el arco y
+                // una franja para carteles de publicidad (monetización)
+                this.drawGrandstand(0.18, 190, 240, 6);
             }
 
             // Arco del Sambódromo Carlos Adán "Muñeca Da Costa" (Paso de los Libres):
@@ -3100,6 +3101,23 @@
                         }
                     }
 
+                    // Carteles de publicidad en la cara de la tribuna
+                    // (placeholders para monetización: acá van los anuncios)
+                    ctx.save();
+                    ctx.font = '8px "Press Start 2P"';
+                    ctx.textAlign = 'center';
+                    const adCols = ['#ffffff', '#e879f9', '#22d3ee'];
+                    for (let a = 0; a < 2; a++) {
+                        const adX = x + 14 + a * 116;
+                        ctx.fillStyle = '#000000';
+                        ctx.fillRect(adX, yTop, 104, 30);
+                        ctx.fillStyle = adCols[((s % 3) + a) % adCols.length];
+                        ctx.fillRect(adX + 3, yTop + 3, 98, 24);
+                        ctx.fillStyle = '#000000';
+                        ctx.fillText('PUBLICIDAD', adX + 52, yTop + 18);
+                    }
+                    ctx.restore();
+
                     // Banderas y pancartas con los colores de los 4 héroes
                     // (cada tramo de tribuna lleva los colores de un héroe distinto)
                     const heroIdx = ((s % 4) + 4) % 4;
@@ -3132,13 +3150,13 @@
                     });
                 }
 
-                // Arco Muñeca Da Costa al FINAL del nivel: detrás del mástil de
-                // la Antorcha y sobre la tribuna (misma posición de pantalla
-                // que el banderín para quedar siempre a sus espaldas)
+                // Arco Muñeca Da Costa al FINAL del nivel: PARADO EN LA CIMA de
+                // la tribuna y detrás del mástil de la Antorcha (misma posición
+                // de pantalla que el banderín para quedar a sus espaldas)
                 if (this.flag) {
                     const archX = this.flag.x - this.cameraX;
                     if (archX > -200 && archX < CANVAS_WIDTH + 200) {
-                        this.drawSambodromoArch(ctx, archX, yTop + 140);
+                        this.drawSambodromoArch(ctx, archX, yTop);
                     }
                 }
             }
