@@ -298,7 +298,7 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.11';
+        const GAME_VERSION = '2026.12.04.12';
 
         // ============================================================
         //  PUBLICIDADES — carteles de la tribuna (SOLO imagen, sin texto)
@@ -2051,7 +2051,7 @@
 
                 this.cameraX = 0;
                 this.projectiles = [];
-                this.pauseSelectedOption = 0; // 0: Resume, 1: Restart, 2: Select Character, 3: Sound Toggle
+                this.pauseSelectedOption = 0; // 0: Resume, 1: Restart, 2: Select, 3: Sound, 4: Inicio
                 // Estado de potenciadores (persiste entre tramos, se reinicia al elegir héroe)
                 this.powerups = [];
                 this.hasTambor = false;
@@ -2088,7 +2088,7 @@
                         // Pause Menu Buttons
                         const menuBoxX = CANVAS_WIDTH / 2 - 180;
                         const startY = 200;
-                        for (let i = 0; i < 4; i++) {
+                        for (let i = 0; i < 5; i++) {
                             const btnY = startY + i * 55;
                             if (clickX >= menuBoxX && clickX <= menuBoxX + 360 && clickY >= btnY && clickY <= btnY + 42) {
                                 this.executePauseOption(i);
@@ -2130,6 +2130,13 @@
                     case 3: // Audio Mute Toggle
                         audio.toggleMute();
                         audio.playPauseToggle();
+                        break;
+                    case 4: // Volver al inicio (landing)
+                        // En una copia descargada (file://) no existe el
+                        // index.html local: se va al sitio publicado.
+                        window.location.href = location.protocol === 'file:'
+                            ? 'https://carnabros.vercel.app/'
+                            : 'index.html';
                         break;
                 }
             }
@@ -3338,17 +3345,21 @@
                     }
                     ctx.restore();
 
-                    // Torres de iluminación
+                    // Torres de iluminación: el mástil va en el hueco entre
+                    // los dos carteles (queda1 anuncio a cada lado de la
+                    // columna) y la lámpara —más ancha que el hueco— se sube
+                    // por encima de los carteles para no pisarlos.
+                    const towerX = x + 120;         // centro del hueco (x+118..x+130)
                     ctx.fillStyle = '#334155';
-                    ctx.fillRect(x + 100, yTop - 96, 8, 96);
+                    ctx.fillRect(towerX, yTop - 120, 8, 120);
                     ctx.fillStyle = '#fde68a';
-                    ctx.fillRect(x + 82, yTop - 108, 44, 12);
+                    ctx.fillRect(towerX - 22, yTop - 120, 44, 12);
                     ctx.fillStyle = '#ffffff';
                     const glow = 0.5 + Math.abs(Math.sin(this.animFrame * 0.05 + s)) * 0.5;
                     ctx.globalAlpha = glow;
-                    ctx.fillRect(x + 86, yTop - 104, 11, 5);
-                    ctx.fillRect(x + 100, yTop - 104, 11, 5);
-                    ctx.fillRect(x + 114, yTop - 104, 8, 5);
+                    ctx.fillRect(towerX - 18, yTop - 116, 11, 5);
+                    ctx.fillRect(towerX - 4, yTop - 116, 11, 5);
+                    ctx.fillRect(towerX + 10, yTop - 116, 8, 5);
                     ctx.globalAlpha = 1;
 
                     // Estructura de concreto
@@ -3552,7 +3563,8 @@
                     "REANUDAR DESFILE",
                     "REINICIAR TRAMO",
                     "VOLVER A ELEGIR HÉROE",
-                    `SONIDO: ${audio.muted ? "OFF" : "ON"}`
+                    `SONIDO: ${audio.muted ? "OFF" : "ON"}`,
+                    "VOLVER AL INICIO"
                 ];
 
                 const menuBoxX = CANVAS_WIDTH / 2 - 180;
@@ -3574,7 +3586,7 @@
 
                 this.ctx.font = '10px "Press Start 2P"';
                 this.ctx.fillStyle = '#94a3b8';
-                this.ctx.fillText('PULSA [P] o [ESC] o clic en una opción', CANVAS_WIDTH / 2, 460);
+                this.ctx.fillText('PULSA [P] o [ESC] o clic en una opción', CANVAS_WIDTH / 2, 495);
                 this.ctx.textAlign = 'left';
             }
 
