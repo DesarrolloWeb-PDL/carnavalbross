@@ -2,7 +2,7 @@
 // Cachea todos los archivos del juego en la instalación y los sirve
 // sin conexión. Actualizar CACHE_VERSION fuerza la revalidación.
 
-const CACHE_VERSION = 'v13';
+const CACHE_VERSION = 'v14';
 const CACHE_NAME = `carna-bros-${CACHE_VERSION}`;
 const ASSETS = [
   './',
@@ -49,6 +49,11 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+// La app pedida desde el modal "ACTUALIZAR" puede pedir el cambio inmediato
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {

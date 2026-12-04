@@ -219,13 +219,16 @@
 
     </div>
 
-    <!-- Modal de actualización (solo para copias descargadas) -->
+    <!-- Modal de actualización: copias descargadas (file://) y app instalada (PWA) -->
     <div id="update-modal" hidden>
         <div class="update-box">
             <div class="update-title">¡NUEVA VERSIÓN!</div>
-            <div class="update-versions">Tu copia: <span id="u-old"></span><br>Publicada: <span id="u-new"></span></div>
-            <a class="u-btn u-play" href="https://carnabros.vercel.app/juego.html">JUGAR LA VERSIÓN NUEVA</a>
-            <a class="u-btn" href="https://carnabros.vercel.app/">DESCARGAR ACTUALIZADA</a>
+            <div class="update-versions">
+                <span id="u-file-info">Tu copia: <span id="u-old"></span><br>Publicada: <span id="u-new"></span></span>
+                <span id="u-app-info" hidden>Tu app instalada tiene una versión nueva.<br>Tocá ACTUALIZAR para aplicarla.</span>
+            </div>
+            <button class="u-btn u-play" id="u-update" type="button">ACTUALIZAR</button>
+            <a class="u-btn" id="u-download" href="https://carnabros.vercel.app/">DESCARGAR EL JUEGO</a>
             <button class="u-btn u-later" id="u-later" type="button">AHORA NO</button>
         </div>
     </div>
@@ -238,7 +241,43 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.4';
+        const GAME_VERSION = '2026.12.04.5';
+
+        // --- Carteles de publicidad con logo de sponsors ---
+        // Solo4 en todo el mundo (los que pidió el usuario); el resto de los
+        // paneles sigue siendo placeholder PUBLICIDAD (huecos para monetización).
+        // La tribuna va con parallax 0.18: el rango de tramos que se ve corre
+        // con el largo del nivel, así que los logos se reparten dentro de ese
+        // rango para que aparezcan durante la partida y no queden afuera.
+        const AD_SEG_W = 240;                            // ancho de un tramo de tribuna
+        const AD_LOGO_TEXT = [
+            ['desarrolloweb', '-pdl.dev'],
+            ['LV SEGUROS - ', 'LUCIANA VICH'],
+            ['MAURO ', 'GUARDIOLA'],
+            ['BENDITO ', 'CROSS']
+        ];
+
+        function adLogoSlots(levelCols) {
+            const maxCam = Math.max(0, levelCols * TILE_SIZE - CANVAS_WIDTH);
+            const first = 0;
+            const last = Math.max(first, Math.floor(0.18 * maxCam / AD_SEG_W) + 3);
+            const span = last - first + 1;
+            return [0.1, 0.3, 0.5, 0.7].map((f, i) => [
+                Math.min(last, first + Math.floor(f * span)),
+                i % 2
+            ]);
+        }
+        const AD_LOGOS = [
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAAwAMQDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAQFAgMHBgj/xAAxEAACAQMEAQICCAcAAAAAAAAAAQIDBBEFBhIhMUFRBxMUFiJUYnGR0RcygZKUsdL/xAAaAQEAAgMBAAAAAAAAAAAAAAAAAwUBAgYE/8QAJxEAAgEDAgUFAQEAAAAAAAAAAAERAgMSBCEFEzFRYRRBUnGRweH/2gAMAwEAAhEDEQA/APkIAAAAAAAAAAAAAAA6rs74Z6TuDattq99f3dOrcSniFHioxSk4+qeX0cqOzbE35tzSdmWmmajc16NxbympKNvOaacnJNOKfuUfGq9VRp09JOUropcQ/wDC+4HRpK9S1rIxh9XCmV/JKjdHw203R73RaVlqFzKnf3Lt6nzlFuPXLKwl6Z8m/wDhrov329/uh/ySd4b82/qF/oErGrXrQs7t160nRlDjHjx6UsZffp7Ej68bb++Vv8ef7FGrvFORbbynedvL67di/dnhPPuJYxKjfwum/c5FqNr9B1W7slPmqFWVPljGcPGSKTNVuqd7rN7eUk1Tr1p1IqXnDeVkhna28sFl1g4a5jm8ek7AAG5GAAAAAAAAAAAAAAAAAAAAAAAAAAADpm1Elti1aWG3NvHr9pnPo6ZqE7SF3Ts6tShPKjKC5Zxn0Xa/lfePRlrYaluTT7RWtrbVflQbaUrZy499+nuVmvtPUW8KGpT7lpw+76a7nXS4a7fR6fckYyuNIcopv6S1lr8Jjk87eVd036tK9e1q4hUfyuNHj9vw8rz+vRm57rVSNN2FTlKPJL5HlceX+jwU6Vq3TS6ltPv5LJ6tO5VXhVDj28FFfJLUrlJYSqS6X5kYmU7HUr6unTs69WdWbWVTeHLy+/H7EatSqUK9ShWg4VKcnCUX6NPDRfUNQqZ3RztdLnKNmYAAkIwAAAAAAAAAAAAAAAAAAAAAAAAAACxttb1azt429rfVKNKKceMEllNttN4y1lt9+G+jbV3JrtaChU1Os0m3hYj20030vZsqQROzbbl0qfomV+6liqnH2y2luXXZxlGWp1eMk00lFefbrr+hl9Z9wOTb1WtLLy1Li03lvw1+KX6/kU4Mci18F+Iz6m983+suIbm1ynRjShqFSKTlJywnKbbz23nOH49iqq1alevUr1pudSpJzlJ+rby2YA2pt0UOaUkaV3a61FdTYABIRgAAAAAAAAAAAH//2Q==",
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAAwAMQDASIAAhEBAxEB/8QAHAABAAICAwEAAAAAAAAAAAAAAAYHAwUBAgQI/8QAMxAAAQMDAwICCAYDAQAAAAAAAQACAwQFEQYSIQcxQVETFCIyYXGB4RVCQ4KR0RZSg6H/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAgED/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERAiExYf/aAAwDAQACEQMRAD8A+RERFySIiICIiAiIgLsxjnFdVsqOGNwaXNPI8iluKk1jioN/clZ/wxniX/z9lanRjT9k1D1j07Zb1bmV1vqnyiWCUO2vxC9wzgjsQD9FzSN0lZuvMtFerPT1GnYb5PRzUkof6NkBldGCOc+xlru/5VG1eRUzqCJvd7h9fsupoY9u4SHHxP2Vt9YdExaH6qXmy0lM6K2lwq6MMBIbA8bg0Hx2kOb+1b/qbpTTWjOlmgrR+Ews1Xc6Y3K41g3GURkezGecAZeB2/TTaZHz3JCWcggrF81vqimibnaXOHxBWlmaGzOA7BVLqepjGiItQIiICIiAiIgIiICIiAiIgIiICIiAt9QDEMZLm4wPitCpRp63NutzttuB9E6rmipxJjcGl7g3cR49+ynpfP1avQqdlN130q6WRrGmeRgyMZJhkAH1Ki3UVstH1N1RSVz/AELxdKkmNzcHa6Rzh49i0gg+OV5bTY76Jobpa9tP6sPW2VfrLYvQNZI9vpd2fZAdE/nwx8Vb1T1F6k3S2CkuNl0pepqmlDW1dTSRtqXRPY0GUYfjY0yAbwAM8474iTzK6W+pGbM/rTofpjqGNvrNdQ1jbLenAc+hYdxe75hgP/VVZ1l1F/lXWK+1Ub2upaGQW+A/lDYuDjn/AH3r26P1fr/pRYbsyz/hr6SrYydzZS2Z7BxG2qia1wy05a3ccgnbxwo3WaHrohUTetw1Dw582+UCNrqfJIqXPJ9lrsPd2Pun4LevZ4yfULrQGu96PkcYH3UYq8etvwQe3I+Sn2oLHLZ6elnkNNVU1VGxzZIJAdrnRMkLHAHghsjSPMcqA1QAqngDA+ycfrO2FERdHIREQEREBERAREQEREBERAREQEREBbq1VzaaqppZJHtjic1xMWN4xyNvI5zjxWlXdrwMcf8AiYqXFoSa13OEjb1di9shnbva0YeQRu4f3IJzweCeOSvUL3cWRejjrLsyB3tzNJZ5ANwBJz7rR5cDyVVsqIx7wd9AFlFRSD9Nx/aP7Uq2LOfdZZKR1tbUXWSne5oFPIxmw4xjIMng2PgdhtC8k2ohbqhhNddKeWNrGQEMadsLARGOJOw3Pw3tgnzVees02TiNw+g/tYzURc7WkD5BMNSe+36kr4WMp6utmIkLyKljQB7AaDw484a0fIDyURldvlc7zXL5A7sP5Cxqk2iIiJEREBERAREQEREH/9k=",
+            "data:image/jpeg;base64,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",
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAAwAMQDASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAgBAwUGBwQC/8QAMBAAAQMDAwIEBQMFAAAAAAAAAQACAwQFEQYSIRMxBxQiQRUyUWGBCJGhI0JDYnH/xAAZAQEBAAMBAAAAAAAAAAAAAAAABAIDBQb/xAApEQEAAQMCBAUFAQAAAAAAAAAAAQIDEQQFEiExURMUYXHwFSMyQbHB/9oADAMBAAIRAxEAPwCGiIiAiIgIiICIiAr1HFDUV0EFTUilhke1r53NLhGCcFxA5IHfjlWVTsgz2qdI3/Rt3+G36hMDntEsE7CHw1UR5bLFIPTIwgggg+6wP4UyfCrVdFqTwkoYLrV2Skio5DSSUmpqDzdqmkaAd8cgINLI5pBcwna45c1vLsYzxI8PtFXrR1xuNttGj6G50sT5YKvTFylEchaCSx0UkQidkDGGvDwcY3fKQiTlPws1pSys1Dq+2WWWboRVc7Y5JN7WbGd3HLiGjAB5Jwpk2nS2gNOU8VPR2Xwtt2xoPXv9XUV9Q7/YiWOLcfs3A+iCINFou81Ojq3WFVF5CxUx6UdXUAtFXOflhhH+R3cnHDWgknsDrSkF+o/VnnK21aZinmrhDCKl9ZLSikjLTkRx01N3hhwN2XZdJlpJLWsUfQgqiIgIiICIiAiIgIiICIiAiIgIiICIiAt5j03bKy1W0Ni6MsrInSSsJ3epric5452+3ZaMvYLrcxFDEK+cMhIMbRIcNx2wpdRauXIjw6sYd7Z9do9JNzzlrxIqiIxy7956e8c3TdI3LUOhnXCr0dqu52l9Q3a/oluyVrWNc3c1zcEjecHHvxjKzFZqfV1bUONdrK/1ZlBhm69wlcJWul2EFmdmCCRjbjC42btdCX5uE53kl39Q85GD/AC2Z2s7fIx/VsUplfyHiuk9BByMA9x/335+yknTamcfcd+3vWyW+KY0ec+0/wBmcPr4e/TzRf7JcaqirqeXMUsbgHRhznMG1w5DgB837YXQKfxD15Ypqp9t1rqOhipo5HOc6sdUslxt/tlLhu5OTgLnVXquzVtA+jm07LhwcWvFe87XHPq2kYJBP55zycq1Vasoqmglp3WaQyOpvLtmdWyEsOACcdiMjOD34yeFn5e/yzX0z/nzmm+rbTHHw6XlMU/qOscWZ7xE5j8ZjOGXu9mde9QT3K93ivuFwqnuM88zw580no53EYHDsAH6AZC1q7WWnt9qpquF1Q573BknUAAa7BOMdwePuCOcrwC83ZsjJBcagOY3Y09Q8D6fwP2Vmaurainjp6iqllij5ax7yQFnbs6imqJrrzDRrdx2i7arp0+mmmqY5T26evpPyZedERXvJCIiAiIgIiICIiAiIgIiICIiAiIgIqjG4biQPcgZVEBERAREQEREBERAREQEREBERAREQf/Z",
+        ];
+        const AD_LOGO_IMGS = AD_LOGOS.map((src) => {
+            const im = new Image();
+            im.src = src;
+            return im;
+        });
 
         class SoundFX {
             constructor() {
@@ -3217,20 +3256,80 @@
                         }
                     }
 
-                    // Carteles de publicidad en la cara de la tribuna
-                    // (placeholders para monetización: acá van los anuncios)
+                    // Carteles de publicidad en la cara de la tribuna.
+                    // 4 paneles llevan el logo de un sponsor (mismo tamaño que
+                    // el placeholder); el resto queda PUBLICIDAD.
                     ctx.save();
                     ctx.font = '8px "Press Start 2P"';
                     ctx.textAlign = 'center';
                     const adCols = ['#ffffff', '#e879f9', '#22d3ee'];
+                    const logoSlots = adLogoSlots(this.levelWidthCols);
+
                     for (let a = 0; a < 2; a++) {
                         const adX = x + 14 + a * 116;
+                        let logoIdx = -1;
+                        for (let i = 0; i < logoSlots.length; i++) {
+                            if (logoSlots[i][0] === s && logoSlots[i][1] === a) {
+                                logoIdx = i;
+                                break;
+                            }
+                        }
+
+                        if (logoIdx < 0) {
+                            // Placeholder: PUBLICIDAD en fucsia / cyan / blanco
+                            ctx.fillStyle = '#000000';
+                            ctx.fillRect(adX, yTop, 104, 30);
+                            ctx.fillStyle = adCols[((s % 3) + a) % adCols.length];
+                            ctx.fillRect(adX + 3, yTop + 3, 98, 24);
+                            ctx.fillStyle = '#000000';
+                            ctx.fillText('PUBLICIDAD', adX + 52, yTop + 18);
+                            continue;
+                        }
+
+                        // Cartel del sponsor: logo + nombre en dos renglones
                         ctx.fillStyle = '#000000';
                         ctx.fillRect(adX, yTop, 104, 30);
-                        ctx.fillStyle = adCols[((s % 3) + a) % adCols.length];
+                        ctx.fillStyle = '#0d0f1d';
                         ctx.fillRect(adX + 3, yTop + 3, 98, 24);
+
+                        const box = 24;
+                        const lx = adX + 5;
+                        const ly = yTop + 3;
+                        const img = AD_LOGO_IMGS[logoIdx];
+                        if (img && img.complete && img.naturalWidth) {
+                            const sc = Math.min(box / img.naturalWidth,
+                                box / img.naturalHeight);
+                            const dw = img.naturalWidth * sc;
+                            const dh = img.naturalHeight * sc;
+                            ctx.drawImage(img, lx + (box - dw) / 2,
+                                ly + (box - dh) / 2, dw, dh);
+                        } else {
+                            ctx.fillStyle = '#e879f9';
+                            ctx.fillRect(lx, ly, box, box);
+                        }
+
+                        // Nombre del sponsor (la línea se achica si no entra)
+                        const lines = AD_LOGO_TEXT[logoIdx];
+                        const tx = adX + 33;
+                        const maxW = 68;
+                        let fs = 5;
+                        ctx.font = fs + 'px "Press Start 2P"';
+                        let tw = Math.max(ctx.measureText(lines[0]).width,
+                            ctx.measureText(lines[1]).width);
+                        if (tw > maxW) {
+                            fs = Math.max(4, Math.floor(fs * maxW / tw));
+                            ctx.font = fs + 'px "Press Start 2P"';
+                        }
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
                         ctx.fillStyle = '#000000';
-                        ctx.fillText('PUBLICIDAD', adX + 52, yTop + 18);
+                        ctx.fillText(lines[0], tx + 1, yTop + 12);
+                        ctx.fillText(lines[1], tx + 1, yTop + 20);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(lines[0], tx, yTop + 11);
+                        ctx.fillText(lines[1], tx, yTop + 19);
+                        ctx.textBaseline = 'alphabetic';
+                        ctx.textAlign = 'center';
                     }
                     ctx.restore();
 
@@ -3489,11 +3588,52 @@
         });
     </script>
     <script>
+        const PUBLISHED_URL = 'https://carnabros.vercel.app/juego.html';
+        let updateMode = 'file';        // 'file' = copia descargada · 'app' = PWA instalada
+        let updateRequested = false;
+
+        function openUpdateModal(mode) {
+            updateMode = mode;
+            document.getElementById('u-file-info').hidden = (mode !== 'file');
+            document.getElementById('u-app-info').hidden = (mode === 'file');
+            document.getElementById('u-download').hidden = (mode !== 'file');
+            document.getElementById('update-modal').hidden = false;
+        }
+
         // PWA: registra el Service Worker solo bajo http/https.
-        // Al abrir index.html con doble clic (file://) el juego funciona igual, sin SW.
+        // Al abrir el juego con doble clic (file://) funciona igual, sin SW.
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
+            window.addEventListener('load', async () => {
+                try {
+                    const reg = await navigator.serviceWorker.register('sw.js');
+                    // La primer visita no tiene nada que actualizar: solo se avisa
+                    // cuando ya había una app controlada por un SW anterior
+                    // (si no, el aviso aparecería cada vez que se abre el juego).
+                    if (!navigator.serviceWorker.controller) return;
+                    let announced = false;
+                    const announce = () => {
+                        if (announced) return;
+                        announced = true;
+                        setTimeout(() => openUpdateModal('app'), 2000);
+                    };
+                    if (reg.waiting) announce();
+                    reg.addEventListener('updatefound', () => {
+                        const sw = reg.installing;
+                        if (!sw) return;
+                        sw.addEventListener('statechange', () => {
+                            if ((sw.state === 'installed' || sw.state === 'activated') &&
+                                navigator.serviceWorker.controller) announce();
+                        });
+                    });
+                } catch (e) { /* sin SW el juego sigue igual */ }
+            });
+
+            // ACTUALIZAR aplicó el SW nuevo (SKIP_WAITING) → recarga con la versión nueva
+            let reloading = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!updateRequested || reloading) return;
+                reloading = true;
+                location.reload();
             });
         }
 
@@ -3516,13 +3656,28 @@
                 if (m && m[1] !== GAME_VERSION) {
                     document.getElementById('u-old').textContent = GAME_VERSION;
                     document.getElementById('u-new').textContent = m[1];
-                    document.getElementById('update-modal').hidden = false;
+                    openUpdateModal('file');
                 }
             } catch (e) {
                 // Sin internet o red bloqueada: silencio, se juega igual
             }
         }
         window.addEventListener('load', () => setTimeout(checkForGameUpdate, 2000));
+        document.getElementById('u-update').addEventListener('click', () => {
+            document.getElementById('update-modal').hidden = true;
+            if (updateMode === 'app') {
+                // App instalada: aplica el Service Worker nuevo y recarga.
+                // Si el SW ya está activo (skipWaiting corre en install) recarga directo.
+                updateRequested = true;
+                navigator.serviceWorker.getRegistration().then((reg) => {
+                    if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    else location.reload();
+                }).catch(() => location.reload());
+            } else {
+                // Copia descargada: abre la versión publicada
+                location.href = PUBLISHED_URL;
+            }
+        });
         document.getElementById('u-later').addEventListener('click', () => {
             document.getElementById('update-modal').hidden = true;
         });
