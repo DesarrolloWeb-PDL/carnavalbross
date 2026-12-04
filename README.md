@@ -1,6 +1,6 @@
 # 🎭 Carna-Bros — Carnával del Sambódromo
 
-Platformer arcade 2D estilo Mario Bros ambientado en el **Sambódromo de Río de Janeiro**.
+Platformer arcade 2D estilo Mario Bros ambientado en el **Sambódromo Carlos Adán «Muñeca Da Costa» de Paso de los Libres**.
 
 ## Objetivo
 

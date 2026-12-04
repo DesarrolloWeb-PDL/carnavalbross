@@ -1,6 +1,6 @@
 # GUIÓN DEL JUEGO — "CARNA-BROS: CARNÁVAL DEL SAMBÓDROMO"
 
-**Objetivo:** guion narrativo y de diseño completo para transformar la base actual (`index.html`) en un platformer arcade tipo Mario Bros ambientado en el Sambódromo de Río de Janeiro.
+**Objetivo:** guion narrativo y de diseño completo para transformar la base actual (index.html) en un platformer arcade tipo Mario Bros ambientado en el Sambódromo Carlos Adán «Muñeca Da Costa» de Paso de los Libres.
 **Base:** motor 2D en un solo HTML — 4 héroes con físicas distintas, 9 tipos de enemigo, 10 biomas, niveles procedurales, bloques `?`, crystals, flag final, HUD, audio sintetizado y controles táctiles.
 **Runner:** JavaScript vanilla + Canvas, sin dependencias (excepto Tailwind CDN y fuente pixel).
 **Estado:** guion aprobado en lo esencial — camino compartido por los 4 héroes confirmado para la primera versión; pendiente aprobación para iniciar implementación.
@@ -11,7 +11,7 @@
 
 ## 1. Premisa (pitch)
 
-El **Sambódromo de Río** va a celebrar el **Gran Campeonato del Carnaval**, pero la noche del desfile alguien roba la **Antorcha del Sambódromo**, la llama que enciende las alegorías y da el ritmo a todas las escolas. Sin ella, el carnaval se cancela.
+El **Sambódromo Carlos Adán «Muñeca Da Costa» de Paso de los Libres** va a celebrar el **Gran Campeonato del Carnaval**, pero la noche del desfile alguien roba la **Antorcha del Sambódromo**, la llama que enciende las alegorías y da el ritmo a todas las escolas. Sin ella, el carnaval se cancela.
 
 Cada animal candidato pertenece a una escuela de samba distinta. Al elegir héroe, sus 3 compañeros rivales se convierten en **maestros de escolas contrarias** que también quieren la Antorcha, y detrás de ellos hay una **Alegoría Mayor** (un carro alegórico vivo) que es la verdadera villana de cada historia.
 
@@ -212,7 +212,7 @@ Las misiones dan "la oportunidad de seguir adelante" tal como pediste: sin el pr
 - **S1** 4 héroes jugables (águila, tortuga, león, colibrí), rol de héroe tipo Mario, specs de física ya existentes.
 - **S2** Al elegir héroe, los otros 3 animales pasan a ser sus villanos (rivales/jefes de nivel 3, 6, 9).
 - **S3** Cada héroe tiene además villanos particulares propios (Alegoría Mayor = jefe final).
-- **S4** Escenario principal: Sambódromo de Río de Janeiro (10 tramos = 10 niveles).
+- **S4** Escenario principal: Sambódromo Carlos Adán «Muñeca Da Costa» de Paso de los Libres (10 tramos = 10 niveles).
 - **S5** Obstáculos: carros alegóricos y pasistas de las escolas de samba.
 - **S6** Cada cierto tiempo hay que cumplir una misión para conseguir un premio que permita seguir adelante.
 - **S7** El juego culmina en el nivel 10 con el Campeonato del Carnaval.
