@@ -298,7 +298,7 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.10';
+        const GAME_VERSION = '2026.12.04.11';
 
         // ============================================================
         //  PUBLICIDADES — carteles de la tribuna (SOLO imagen, sin texto)
@@ -3383,19 +3383,8 @@
                         }
                     }
 
-                    // Banderas y pancartas con los colores de los 4 héroes
-                    // (cada tramo de tribuna lleva los colores de un héroe distinto)
-                    const heroIdx = ((s % 4) + 4) % 4;
-                    const pal = CHARACTERS[heroIdx].colors;
-
-                    // Bandera en el borde superior, ondeando
-                    ctx.fillStyle = '#cbd5e1';
-                    ctx.fillRect(x + 24, yTop - 62, 3, 62);
-                    pal.forEach((c, i) => {
-                        ctx.fillStyle = c;
-                        const wOff = Math.sin(this.animFrame * 0.06 + s * 1.7 + i * 0.9) * 2;
-                        ctx.fillRect(x + 27 + wOff, yTop - 60 + i * (60 / pal.length), 30, 60 / pal.length);
-                    });
+                    // Pancartas con los colores de los 4 héroes
+                    // (las banderas grandes sobre la tribuna se sacaron a pedido)
 
                     // Pancarta entre las gradas, con los colores del héroe del tramo siguiente
                     const bIdx = (((s + 2) % 4) + 4) % 4;
