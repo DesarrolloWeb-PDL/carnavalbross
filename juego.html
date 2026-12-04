@@ -252,6 +252,19 @@
             background: #facc15;
         }
     </style>
+    <!-- Vercel Web Analytics — sitio estático: no lleva npm ni framework.
+         Doc oficial: "For plain HTML sites ... no need to install
+         @vercel/analytics". Se carga solo bajo http/https: la copia
+         descargada (file://) no intenta traer el script. -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        if ((location.protocol === 'https:' || location.protocol === 'http:') &&
+            location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+            const vaScript = document.createElement('script');
+            vaScript.src = '/_vercel/insights/script.js';
+            document.head.appendChild(vaScript);
+        }
+    </script>
 </head>
 <body class="w-full h-full flex flex-col justify-center items-center">
 
@@ -298,7 +311,7 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.13';
+        const GAME_VERSION = '2026.12.04.14';
 
         // ============================================================
         //  PUBLICIDADES — carteles de la tribuna (SOLO imagen, sin texto)
