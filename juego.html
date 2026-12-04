@@ -298,7 +298,7 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.9';
+        const GAME_VERSION = '2026.12.04.10';
 
         // ============================================================
         //  PUBLICIDADES — carteles de la tribuna (SOLO imagen, sin texto)
@@ -3287,6 +3287,57 @@
                 for (let s = startSeg; s < startSeg + 7; s++) {
                     const x = s * segW - shift;
 
+                    // Carteles de publicidad: SOLO por encima de la tribuna,
+                    // nunca sobre su cara (no tapan al público). Se dibujan
+                    // PRIMERO para que las torres y los banderines queden
+                    // por delante, como estructuras del estadio.
+                    // Los anuncios de ADS muestran SOLO la imagen; el resto
+                    // de los paneles queda PUBLICIDAD.
+                    const adY = yTop - AD_H;
+                    ctx.save();
+                    const adCols = ['#ffffff', '#e879f9', '#22d3ee'];
+                    const slots = adSlots(this.levelWidthCols);
+
+                    for (let a = 0; a < 2; a++) {
+                        const adX = x + 14 + a * 116;
+                        const adIdx = slots[s * 2 + a];
+
+                        // Marco del cartel (igual para anuncio y placeholder)
+                        ctx.fillStyle = '#000000';
+                        ctx.fillRect(adX, adY, AD_W, AD_H);
+
+                        if (adIdx === undefined) {
+                            ctx.fillStyle = adCols[((s % 3) + a) % adCols.length];
+                            ctx.fillRect(adX + 3, adY + 3, AD_W - 6, AD_H - 6);
+                            ctx.font = '8px "Press Start 2P"';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'alphabetic';
+                            ctx.fillStyle = '#000000';
+                            ctx.fillText('PUBLICIDAD',
+                                adX + AD_W / 2, adY + AD_H / 2 + 3);
+                            continue;
+                        }
+
+                        // Anuncio: solo la imagen, centrada en el cartel
+                        const iw = AD_W - 6;
+                        const ih = AD_H - 6;
+                        ctx.fillStyle = '#000000';
+                        ctx.fillRect(adX + 3, adY + 3, iw, ih);
+                        const img = AD_IMGS[adIdx];
+                        if (img && img.complete && img.naturalWidth) {
+                            const sc = Math.min(iw / img.naturalWidth,
+                                ih / img.naturalHeight);
+                            const dw = img.naturalWidth * sc;
+                            const dh = img.naturalHeight * sc;
+                            ctx.drawImage(img, adX + 3 + (iw - dw) / 2,
+                                adY + 3 + (ih - dh) / 2, dw, dh);
+                        } else {
+                            ctx.fillStyle = '#e879f9';
+                            ctx.fillRect(adX + 3, adY + 3, iw, ih);
+                        }
+                    }
+                    ctx.restore();
+
                     // Torres de iluminación
                     ctx.fillStyle = '#334155';
                     ctx.fillRect(x + 100, yTop - 96, 8, 96);
@@ -3331,53 +3382,6 @@
                             }
                         }
                     }
-
-                    // Carteles de publicidad en la cara de la tribuna:
-                    // los anuncios de ADS muestran SOLO la imagen; el resto
-                    // de los paneles queda PUBLICIDAD.
-                    ctx.save();
-                    const adCols = ['#ffffff', '#e879f9', '#22d3ee'];
-                    const slots = adSlots(this.levelWidthCols);
-
-                    for (let a = 0; a < 2; a++) {
-                        const adX = x + 14 + a * 116;
-                        const adIdx = slots[s * 2 + a];
-
-                        // Marco del cartel (igual para anuncio y placeholder)
-                        ctx.fillStyle = '#000000';
-                        ctx.fillRect(adX, yTop, AD_W, AD_H);
-
-                        if (adIdx === undefined) {
-                            ctx.fillStyle = adCols[((s % 3) + a) % adCols.length];
-                            ctx.fillRect(adX + 3, yTop + 3, AD_W - 6, AD_H - 6);
-                            ctx.font = '8px "Press Start 2P"';
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'alphabetic';
-                            ctx.fillStyle = '#000000';
-                            ctx.fillText('PUBLICIDAD',
-                                adX + AD_W / 2, yTop + AD_H / 2 + 3);
-                            continue;
-                        }
-
-                        // Anuncio: solo la imagen, centrada en el cartel
-                        const iw = AD_W - 6;
-                        const ih = AD_H - 6;
-                        ctx.fillStyle = '#000000';
-                        ctx.fillRect(adX + 3, yTop + 3, iw, ih);
-                        const img = AD_IMGS[adIdx];
-                        if (img && img.complete && img.naturalWidth) {
-                            const sc = Math.min(iw / img.naturalWidth,
-                                ih / img.naturalHeight);
-                            const dw = img.naturalWidth * sc;
-                            const dh = img.naturalHeight * sc;
-                            ctx.drawImage(img, adX + 3 + (iw - dw) / 2,
-                                yTop + 3 + (ih - dh) / 2, dw, dh);
-                        } else {
-                            ctx.fillStyle = '#e879f9';
-                            ctx.fillRect(adX + 3, yTop + 3, iw, ih);
-                        }
-                    }
-                    ctx.restore();
 
                     // Banderas y pancartas con los colores de los 4 héroes
                     // (cada tramo de tribuna lleva los colores de un héroe distinto)
