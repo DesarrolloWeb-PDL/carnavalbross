@@ -119,6 +119,23 @@
   <rect x="30" y="300" width="1060" height="150" fill="url(#crowdA)"/>
   <rect x="30" y="300" width="1060" height="8" fill="#f59e0b"/>
 
+  <!-- Arco del Sambódromo Carlos Adán "Muñeca Da Costa" (Paso de los Libres):
+       v invertida sobre las tribunas con el nombre en los dos brazos -->
+  <g>
+    <!-- Estructura metálica: doble barra con peldaños -->
+    <path d="M430 300 L560 140 L690 300" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M430 300 L560 140 L690 300" fill="none" stroke="#0f172a" stroke-width="8" stroke-dasharray="7 13" stroke-linejoin="round"/>
+    <!-- Nombre en los brazos, azul como el arco real -->
+    <text x="0" y="0" transform="translate(492 232) rotate(-51)"
+          font-family="Arial Black, Arial, sans-serif" font-size="40" font-weight="900"
+          fill="#1d4ed8" stroke="#ffffff" stroke-width="6" paint-order="stroke"
+          text-anchor="middle">MUÑECA</text>
+    <text x="0" y="0" transform="translate(628 232) rotate(51)"
+          font-family="Arial Black, Arial, sans-serif" font-size="40" font-weight="900"
+          fill="#1d4ed8" stroke="#ffffff" stroke-width="6" paint-order="stroke"
+          text-anchor="middle">DA COSTA</text>
+  </g>
+
   <!-- Estructura entre tribunas -->
   <rect x="30" y="450" width="1060" height="26" fill="#0b1220"/>
   <rect x="30" y="450" width="1060" height="6" fill="#334155"/>
@@ -127,6 +144,27 @@
   <rect x="30" y="476" width="1060" height="130" fill="#0c1526"/>
   <rect x="30" y="476" width="1060" height="130" fill="url(#crowdB)"/>
   <rect x="30" y="476" width="1060" height="8" fill="#22d3ee"/>
+
+  <!-- Banderines en la mano de la gente (posición y color variados) -->
+  <g>
+    <g transform="translate(70 335) rotate(-8)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#dc2626"/></g>
+    <g transform="translate(152 398) rotate(6)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#16a34a"/></g>
+    <g transform="translate(243 352) rotate(-5)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#3b82f6"/></g>
+    <g transform="translate(337 421) rotate(9)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#2dd4bf"/></g>
+    <g transform="translate(428 341) rotate(-6)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#f472b6"/></g>
+    <g transform="translate(523 407) rotate(7)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#facc15"/></g>
+    <g transform="translate(618 356) rotate(-9)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#f59e0b"/></g>
+    <g transform="translate(722 427) rotate(5)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#22d3ee"/></g>
+    <g transform="translate(821 347) rotate(-7)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#dc2626"/></g>
+    <g transform="translate(923 403) rotate(8)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#a78bfa"/></g>
+    <g transform="translate(1021 362) rotate(-4)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#facc15"/></g>
+    <g transform="translate(98 523) rotate(6)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#3b82f6"/></g>
+    <g transform="translate(262 561) rotate(-7)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#f472b6"/></g>
+    <g transform="translate(424 513) rotate(9)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#16a34a"/></g>
+    <g transform="translate(603 571) rotate(-5)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#dc2626"/></g>
+    <g transform="translate(784 532) rotate(7)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#2dd4bf"/></g>
+    <g transform="translate(961 577) rotate(-6)"><line x1="0" y1="0" x2="0" y2="13" stroke="#cbd5e1" stroke-width="2"/><rect x="1" y="0" width="8" height="5" fill="#f59e0b"/></g>
+  </g>
 
   <!-- Pista del desfile -->
   <rect x="0" y="606" width="1120" height="94" fill="#1e293b"/>

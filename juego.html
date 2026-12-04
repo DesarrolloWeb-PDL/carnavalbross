@@ -2994,6 +2994,52 @@
                 this.drawGrandstand(0.18, 110, 350, 8);
             }
 
+            // Arco del Sambódromo Carlos Adán "Muñeca Da Costa" (Paso de los Libres):
+            // v invertida sobre las tribunas con el nombre en los dos brazos
+            drawSambodromoArch(ctx, cx, baseY) {
+                const halfW = 120;
+                const apexY = baseY - 190;
+                ctx.save();
+                // Estructura metálica: doble barra con peldaños
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 12;
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(cx - halfW, baseY);
+                ctx.lineTo(cx, apexY);
+                ctx.lineTo(cx + halfW, baseY);
+                ctx.stroke();
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 6;
+                ctx.setLineDash([6, 12]);
+                ctx.beginPath();
+                ctx.moveTo(cx - halfW, baseY);
+                ctx.lineTo(cx, apexY);
+                ctx.lineTo(cx + halfW, baseY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                // Nombre en los brazos, azul con borde blanco como el arco real
+                ctx.font = '10px "Press Start 2P"';
+                ctx.textAlign = 'center';
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#ffffff';
+                ctx.fillStyle = '#1d4ed8';
+                const angle = Math.atan2(190, halfW);
+                ctx.save();
+                ctx.translate(cx - halfW / 2, baseY - 95);
+                ctx.rotate(-angle);
+                ctx.strokeText('MUÑECA', 0, 0);
+                ctx.fillText('MUÑECA', 0, 0);
+                ctx.restore();
+                ctx.save();
+                ctx.translate(cx + halfW / 2, baseY - 95);
+                ctx.rotate(angle);
+                ctx.strokeText('DA COSTA', 0, 0);
+                ctx.fillText('DA COSTA', 0, 0);
+                ctx.restore();
+                ctx.restore();
+            }
+
             drawGrandstand(parallax, yTop, height, rows) {
                 const ctx = this.ctx;
                 const segW = 240;
@@ -3042,7 +3088,21 @@
                             ctx.fillRect(px + 2, py - 8, 6, 8);
                             ctx.fillStyle = '#1f2937';
                             ctx.fillRect(px + 2, py - 10, 6, 3);
+                            // Banderín aleatorio en la mano de la gente
+                            if (idx % 6 === 2) {
+                                const flagCols = ['#dc2626', '#16a34a', '#3b82f6', '#2dd4bf', '#f472b6', '#facc15'];
+                                ctx.fillStyle = '#cbd5e1';
+                                ctx.fillRect(px + 9, py - 24, 2, 14);
+                                ctx.fillStyle = flagCols[(idx >> 3) % flagCols.length];
+                                ctx.fillRect(px + 11, py - 24, 9, 6);
+                            }
                         }
+                    }
+
+                    // Arco Muñeca Da Costa cada4 tribunas (dibujado SOBRE la
+                    // tribuna y su público, como en el Sambódromo real)
+                    if (s % 4 === 0) {
+                        this.drawSambodromoArch(ctx, x + segW / 2, yTop + 140);
                     }
 
                     // Banderas y pancartas con los colores de los 4 héroes

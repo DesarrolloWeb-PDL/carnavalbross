@@ -531,6 +531,7 @@ h2 {
     font-size: 13px;
     margin-bottom: 10px;
     line-height: 1.5;
+    color: #000000;
 }
 
 .card p {
@@ -724,6 +725,7 @@ th, td {
     line-height: 1.6;
     font-weight: 700;
     font-size: 13px;
+    color: #000000;
 }
 
 th {

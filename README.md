@@ -4,7 +4,7 @@ Platformer arcade 2D estilo Mario Bros ambientado en el **Sambódromo de Río de
 
 ## Objetivo
 
-La noche del desfile, alguien roba la **Antorcha del Sambódromo** —la llama que enciende las alegorías y da el ritmo a todas las escolas— y sin ella el carnaval se cancela. Elegí un héroe, cruzá los **10 tramos del Sambódromo**, cumplí las misiones de ritmo, derrotá a los **3 rivales** (los otros héroes, ahora maestros de escuelas contrarias) y a la **Alegoría Mayor** de tu historia, y recuperá la Antorcha **conquistando el Campeonato del Carnaval** en el nivel 10.
+La noche del desfile, alguien roba la **Antorcha del Sambódromo** —la llama que enciende las alegorías y da el ritmo a todas las escolas— y sin ella el carnaval se cancela. Elegí un héroe, cruzá los **10 tramos del Sambódromo**, cumplí las misiones de ritmo, derrotá a los **3 rivales** (los otros héroes, ahora maestros de escuelas contrarias) y a la **Alegoría Mayor** de tu historia, y recuperá la Antorcha **conquistando el Campeonato del Carnaval** en el nivel 10. Escenografía inspirada en el Sambódromo Municipal Carlos Adán «Muñeca Da Costa» de Paso de los Libres.
 
 ## Cómo jugar
 
