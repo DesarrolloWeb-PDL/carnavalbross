@@ -161,6 +161,7 @@
                 this.sambaPhase = 'intro';
                 this.sambaIntroDone = false;
                 this.sambaNextTime = 0;
+                this.sambaLoops = 0;
                 this.noiseBuf = null;
             }
 
@@ -363,6 +364,7 @@
                 // La intro (redoble) solo la primera vez; al reanudar desde pausa, el groove directo
                 this.sambaPhase = this.sambaIntroDone ? 'groove' : 'intro';
                 this.sambaStep = 0;
+                this.sambaLoops = 0;
                 this.sambaNextTime = this.ctx.currentTime + 0.06;
                 this.sambaTimer = setInterval(() => this.sambaTick(), 25);
             }
@@ -471,6 +473,20 @@
                 const barNum = Math.floor(s / 16) % 4;
                 const bar = s % 16;
 
+                // Variações y paradinhas de la batería, inspiradas en la
+                // referencia real (cortes de320-580ms cada~15-18s):
+                // variación de patrón en el bucle2 de cada4 y paradinha
+                // (corte total con llamada) en los bucles impares.
+                const loops = this.sambaLoops || 0;
+                const variation = barNum === 0 && loops % 4 === 2;
+                const stopNow = barNum === 1 && bar >= 8 && bar <= 11 && loops % 2 === 1;
+
+                if (stopNow) {
+                    // Paradinha: la batería entera se corta — una sola llamada
+                    // de repique marca el corte (como en la referencia)
+                    if (bar === 8) this.noiseHit(time, 3400, 0.2, 0.09);
+                } else {
+
                 // Surdo (canal triángulo): un golpe y después dos — como en la
                 // batería real. Tiempos 1 y 3 callados; el doble de la 4ª lleva
                 // un paso de aire entre golpes (12 y 14), no van pegados.
@@ -484,7 +500,11 @@
 
                 // Caixa de la escola: semicorcheas CONTINUAS con acentos en el
                 // canal de ruido — el motor rítmico inconfundible del carnaval
-                if (bar % 4 === 3) {
+                if (variation) {
+                    // Variação: la caja acentúa los TIEMPOS en vez del "a"
+                    if (bar % 4 === 0) this.noiseHit(time, 2700, 0.16, 0.06);
+                    else this.noiseHit(time, 2400, 0.04, 0.03);
+                } else if (bar % 4 === 3) {
                     this.noiseHit(time, 2600, 0.13, 0.055);   // acento en "a" (empuje)
                 } else if (bar % 4 === 2) {
                     this.noiseHit(time, 2500, 0.08, 0.045);   // "&" medio
@@ -502,12 +522,16 @@
                 }
 
                 // Agogo (pulso): campanilla intercalada con el tamborim
-                if (bar === 2 || bar === 7 || bar === 10 || bar === 15) {
+                if (variation && bar % 2 === 0) {
+                    // Variação: el agogo dobla la densidad en la barra0
+                    this.sambaNote('square', bar % 4 === 0 ? 2093 : 1568, null, 0.05, 0.06, time);
+                } else if (bar === 2 || bar === 7 || bar === 10 || bar === 15) {
                     this.sambaNote('square', bar % 2 === 0 ? 2093 : 1568, null, 0.05, 0.06, time);
                 }
 
                 // Tamborim (pulso corto): teleco-teco clásico de la escuela
-                if (bar === 0 || bar === 3 || bar === 6 || bar === 8 || bar === 11 || bar === 14) {
+                if (bar === 0 || bar === 3 || bar === 6 || bar === 8 || bar === 11 || bar === 14 ||
+                    (variation && (bar === 5 || bar === 13))) {
                     this.sambaNote('square', 260, 200, 0.05, 0.045, time);
                 }
 
@@ -524,6 +548,8 @@
                     this.sambaNote('square', f, f * 0.99, 0.10, 0.09, time);
                 }
 
+                } // fin de stopNow (paradinha)
+
                 this.advanceSambaStep(s, phase);
             }
 
@@ -538,6 +564,7 @@
                     }
                 } else {
                     this.sambaStep = (s + 1) % 64;
+                    if (this.sambaStep === 0) this.sambaLoops++;
                 }
             }
 
