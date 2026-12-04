@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="apple-mobile-web-app-title" content="Carna-Bros">
+    <meta name="apple-mobile-web-app-title" content="Carna Bros">
     <meta name="theme-color" content="#0d0f1d">
 
     <!-- Custom Fonts & Canvas Styling (sin dependencias externas: 100% offline) -->
@@ -238,7 +238,7 @@
         // Versión de esta copia — SE BUMPEA EN CADA RELEASE junto con el push:
         // las copias descargadas (file://) la comparan con la publicada y
         // ofrecen actualizar cuando hay una nueva.
-        const GAME_VERSION = '2026.12.04.3';
+        const GAME_VERSION = '2026.12.04.4';
 
         class SoundFX {
             constructor() {
@@ -443,7 +443,7 @@
                 osc.stop(this.ctx.currentTime + 0.15);
             }
 
-            // --- MÚSICA DE FONDO: BATUCADA CHIPTUNE (estilo NES, 140 BPM) ---
+            // --- MÚSICA DE FONDO: BATUCADA CHIPTUNE (estilo NES, 120 BPM) ---
             // Estructura: [Intro: redoble de snare] → [Groove samba de 4 barras] → loop infinito
             startSamba() {
                 if (this.sambaTimer) return;
@@ -465,13 +465,14 @@
             }
 
             // Programador con anticipación: usa el reloj del AudioContext, sin deriva de setInterval
-            // BPM base 128 (más relajado que el 140 original); los poderes con
-            // vencimiento rápido (Pluma / Ritmo Brillante — 600 frames = 10s)
-            // aceleran la batucada mientras estén activos.
+            // BPM base 120 (bajado de 128 a pedido del usuario: "bajar un
+            // poco la velocidad"); los poderes con vencimiento rápido
+            // (Pluma / Ritmo Brillante — 600 frames = 10s) aceleran a 156
+            // mientras estén activos.
             sambaBpm() {
                 const fast = typeof game !== 'undefined' && game &&
                     ((game.plumaFrames > 0) || (game.ritmoFrames > 0));
-                return fast ? 168 : 128;
+                return fast ? 156 : 120;
             }
 
             sambaStepSec() {
@@ -527,7 +528,7 @@
                 const gain = this.ctx.createGain();
                 osc.type = 'square';
                 osc.frequency.setValueAtTime(280, time);
-                osc.frequency.exponentialRampToValueAtTime(1150, time + 0.14); // subida del chillido
+                osc.frequency.exponentialRampToValueAtTime(900, time + 0.14); // subida del chillido (bajada de 1150: menos agudo)
                 osc.frequency.exponentialRampToValueAtTime(620, time + 0.26);  // bajada
                 gain.gain.setValueAtTime(0.001, time);
                 gain.gain.exponentialRampToValueAtTime(0.07, time + 0.02);
@@ -572,7 +573,7 @@
                 if (stopNow) {
                     // Paradinha: la batería entera se corta — una sola llamada
                     // de repique marca el corte (como en la referencia)
-                    if (bar === 8) this.noiseHit(time, 3400, 0.2, 0.09);
+                    if (bar === 8) this.noiseHit(time, 3000, 0.16, 0.09);
                 } else {
 
                 // Surdo (canal triángulo): un golpe y después dos — como en la
@@ -601,7 +602,7 @@
                 }
 
                 // Ganzá (maraca): brillo continuo en semicorcheas que llena la batería
-                this.noiseHit(time, 7000, 0.018, 0.025);
+                this.noiseHit(time, 5500, 0.018, 0.025);
 
                 // [Loopable Outro] fill de la 4ª barra que lleva de vuelta al inicio
                 if (barNum === 3 && bar >= 12) {
@@ -612,9 +613,9 @@
                 // Agogo (pulso): campanilla intercalada con el tamborim
                 if (variation && bar % 2 === 0) {
                     // Variação: el agogo dobla la densidad en la barra0
-                    this.sambaNote('square', bar % 4 === 0 ? 2093 : 1568, null, 0.05, 0.06, time);
+                    this.sambaNote('square', bar % 4 === 0 ? 1568 : 1175, null, 0.045, 0.06, time);
                 } else if (bar === 2 || bar === 7 || bar === 10 || bar === 15) {
-                    this.sambaNote('square', bar % 2 === 0 ? 2093 : 1568, null, 0.05, 0.06, time);
+                    this.sambaNote('square', bar % 2 === 0 ? 1568 : 1175, null, 0.045, 0.06, time);
                 }
 
                 // Tamborim (pulso corto): teleco-teco clásico de la escuela
