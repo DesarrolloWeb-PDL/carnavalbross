@@ -6,7 +6,10 @@
     <title>Carna-Bros — Carnával del Sambódromo</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Carna-Bros">
     <meta name="theme-color" content="#0d0f1d">
     <link rel="stylesheet" href="landing.css">
 </head>
@@ -70,10 +73,20 @@
         <section class="cta-bar">
             <div class="btns">
                 <a class="btn primary" href="juego.html">JUGAR</a>
+                <button class="btn cyan" id="install-btn" type="button">INSTALAR</button>
                 <a class="btn green" href="juego.html" download="Carna-Bros.html">DESCARGAR EL JUEGO</a>
                 <a class="btn secondary" href="descripcion.html">DATOS DEL JUEGO</a>
             </div>
         </section>
+
+        <!-- Ayuda de instalación (cuando el navegador aún no ofrece el prompt) -->
+        <div class="install-help" id="install-help" hidden>
+            <div class="install-box" role="dialog" aria-modal="true" aria-labelledby="install-title">
+                <h3 id="install-title">INSTALAR CARNA-BROS</h3>
+                <p id="install-steps"></p>
+                <button class="btn" id="install-help-close" type="button">CERRAR</button>
+            </div>
+        </div>
 
         <footer>
             CARNA-BROS — CARNÁVAL DEL SAMBÓDROMO · 100% OFFLINE · SIN DEPENDENCIAS
@@ -84,8 +97,59 @@
                 <a href="https://www.linkedin.com/in/danielperego/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://www.desarrolloweb-pdl.dev" target="_blank" rel="noopener">desarrolloweb-pdl.dev</a>
             </div>
-            <div class="footer-copy">© 2026 Carlos Daniel Pérego</div>
+            <div class="footer-copy">© 2026 Dani Pérego</div>
         </footer>
     </div>
+
+    <script>
+        // ===== Instalar como app (icono en escritorio y pantalla del celular) =====
+        (function () {
+            const btn = document.getElementById('install-btn');
+            const help = document.getElementById('install-help');
+            const steps = document.getElementById('install-steps');
+            if (!btn) return;
+
+            let deferred = null;
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+            const isAndroid = /android/i.test(navigator.userAgent);
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault(); // sin barra automática: lo dispara el botón
+                deferred = e;
+            });
+
+            window.addEventListener('appinstalled', () => {
+                btn.textContent = '¡INSTALADO!';
+                btn.disabled = true;
+                deferred = null;
+            });
+
+            if (isStandalone) {
+                btn.textContent = '¡INSTALADO!';
+                btn.disabled = true;
+            }
+
+            btn.addEventListener('click', async () => {
+                if (deferred) {
+                    deferred.prompt();
+                    try { await deferred.userChoice; } catch (e) { /* ignorado */ }
+                    deferred = null;
+                    return;
+                }
+                // Sin prompt nativo (iOS Safari o criterios aún no cumplidos): pasos manuales
+                steps.textContent = isIOS
+                    ? 'En tu iPhone/iPad: tocá el botón COMPARTIR de Safari → «Añadir a pantalla de inicio» → «Añadir». El ícono del juego queda en tu pantalla.'
+                    : isAndroid
+                        ? 'En tu celular Android: abrí esta página con Chrome → menú ⋮ → «Instalar aplicación» (o «Añadir a pantalla de inicio»). El ícono queda en tu pantalla.'
+                        : 'En tu computadora: abrí esta página con Chrome o Edge → menú ⋮ → «Instalar Carna-Bros» (o «Instalar página como aplicación»). Te queda el ícono en el escritorio y en el menú Inicio.';
+                help.hidden = false;
+            });
+
+            document.getElementById('install-help-close').addEventListener('click', () => {
+                help.hidden = true;
+            });
+        })();
+    </script>
 </body>
 </html>

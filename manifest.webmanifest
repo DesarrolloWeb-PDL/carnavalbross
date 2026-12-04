@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Carna-Bros — Carnával del Sambódromo",
   "short_name": "Carna-Bros",
   "description": "Platformer arcade 2D ambientado en el Sambódromo Carlos Adán «Muñeca Da Costa» de Paso de los Libres.",
@@ -10,7 +11,8 @@
   "background_color": "#0d0f1d",
   "theme_color": "#0d0f1d",
   "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

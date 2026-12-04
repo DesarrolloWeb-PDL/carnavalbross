@@ -347,6 +347,7 @@ img {
 
 .btns .btn:nth-child(2) { animation-delay: 0.1s; }
 .btns .btn:nth-child(3) { animation-delay: 0.2s; }
+.btns .btn:nth-child(4) { animation-delay: 0.3s; }
 
 /* ---------- Tira marquee (brutalismo + ritmo de carnaval) ---------- */
 .marquee {
@@ -443,6 +444,8 @@ img {
 
 .btn.amber { background: var(--brutal-orange); }
 .btn.green { background: var(--brutal-green); font-size: 14px; padding: 16px 30px; }
+.btn.cyan { background: var(--brutal-cyan); font-size: 14px; padding: 16px 30px; }
+.btn.cyan:disabled { opacity: 0.75; cursor: default; transform: none; box-shadow: var(--brutal-shadow-sm); }
 
 /* Indicadores de foco visibles (teclado/controller) — sin outline:none a ciegas */
 .btn:focus-visible,
@@ -468,6 +471,46 @@ img {
     font-size: 11px;
     padding: 10px 16px;
     box-shadow: 2px 2px 0 #000000;
+}
+
+/* ---------- Modal de ayuda de instalación (PWA) ---------- */
+.install-help {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 20px;
+}
+
+.install-help[hidden] {
+    display: none;
+}
+
+.install-box {
+    background: var(--brutal-yellow);
+    color: #000000;
+    border: var(--brutal-border);
+    box-shadow: 8px 8px 0 var(--brutal-cyan);
+    padding: 26px 24px;
+    max-width: 460px;
+    width: 100%;
+}
+
+.install-box h3 {
+    color: #000000;
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.install-box p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 0 18px;
 }
 
 /* ---------- Secciones / encabezados ---------- */
